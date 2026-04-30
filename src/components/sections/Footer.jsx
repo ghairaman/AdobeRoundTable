@@ -1,7 +1,7 @@
 const Footer = () => {
   return (
     <div
-      className="container-fluid bg-dark text-light mt-5 wow fadeInUp"
+      className="container-fluid bg-red text-light mt-5 wow fadeInUp"
       data-wow-delay="0.1s"
     >
       <div className="container">
@@ -11,7 +11,7 @@ const Footer = () => {
               
               <a href="index.html" className="navbar-brand">
                 <img
-                  src="https://observenowevents.in/dbs/delhi/images/on.png"
+                  src="https://observenow.com/assets/imgs/observenow-logo-full.png"
                   alt="ObserveNow"
                   style={{ width: "80%", marginBottom: "0px" }}
                 />
@@ -24,7 +24,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <i className="fab fa-twitter fw-normal"></i>
+                  <i className="fa-brands fa-x-twitter">X</i>
                 </a>
 
                 <a

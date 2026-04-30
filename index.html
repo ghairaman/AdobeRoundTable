@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Xperience AI with Adobe</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="keywords" content="Xperience AI with Adobe" />
+    <meta name="description" content="Xperience AI with Adobe" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://observenow.com/assets/imgs/observenow-logo-icon-32.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Libraries CSS -->
+    <link href="/assets/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+    <link href="/assets/lib/animate/animate.min.css" rel="stylesheet" />
+
+    <!-- Bootstrap + Custom CSS -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="/assets/css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+      <div class="spinner"></div>
+    </div>
+
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- JS Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/assets/lib/wow/wow.min.js"></script>
+    <script src="/assets/lib/easing/easing.min.js"></script>
+    <script src="/assets/lib/waypoints/waypoints.min.js"></script>
+    <script src="/assets/lib/counterup/counterup.min.js"></script>
+    <script src="/assets/lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/jquery.marquee.min.js"></script>
+
+    <script>
+      window.addEventListener("load", function () {
+        // WOW animation init
+        if (window.WOW) {
+          new WOW().init();
+        }
+
+        // Safe scroll handler
+        const scrollLink = document.querySelector(".scroll-link");
+        if (scrollLink) {
+          scrollLink.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.querySelector("#connectwithus");
+            if (!target) return;
+
+            const offset = 100;
+            const position =
+              target.getBoundingClientRect().top + window.pageYOffset - offset;
+
+            window.scrollTo({ top: position, behavior: "smooth" });
+          });
+        }
+
+        // Marquee
+        if (window.$) {
+          $("#marqueeLeft").marquee();
+          $("#marqueeRight").marquee({
+            direction: "right",
+            speed: 15,
+            spaceBetween: 15,
+            pauseHover: true,
+          });
+        }
+
+        // Reveal animation
+        const items = document.querySelectorAll(".reveal-item");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+        items.forEach((item) => observer.observe(item));
+
+        // IST expiry logic
+        const targetDiv = document.getElementById("contact");
+        const now = new Date();
+        const istDate = new Date(
+          now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" })
+        );
+        const expiryDate = new Date("2026-05-14T23:59:59");
+
+        if (istDate > expiryDate && targetDiv) {
+          targetDiv.style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>
